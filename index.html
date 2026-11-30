@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AAMAR Atletismo Marília</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clube de verdade, orgulhoso e direto; menos vitrine, mais súmula de competição
+   IDEA: o material impresso de uma competição de atletismo: súmula de resultados, raias, número de peito
+   PICTURE: foto de largada em azul de Marília com o brasão grande "pisando" na súmula de resultados
+   COLOUR and TYPE: azul royal #1d4fbf e azul do brasão #0d2a6e sobre branco; vermelho só na pista; Barlow Condensed + Barlow
+   LAYOUT: blocos assimétricos, tabela de resultados como peça central, mosaico de fotos, lista de documentos sem cards */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0c1428);--ink:light-dark(#0d1a33,#eef2fa);--soft:light-dark(#4d5b75,#a9b5cc);
+  --line:light-dark(#d6deec,#24324f);--sky:light-dark(#edf3ff,#111d38);
+  --blue:#1d4fbf;--blue-d:#163f9c;--navy:#0d2a6e;--light:light-dark(#1d4fbf,#8fb4ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid #6fa0ff;outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:#000;padding:8px 14px;z-index:50}.skip:focus{left:8px}
+.wrap{max-width:1200px;margin:0 auto}
+.band{padding:clamp(56px,8vw,112px) max(5vw,18px)}
+h1,h2,h3,.cond{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.02;margin:0;text-wrap:balance}
+h2{font-size:clamp(40px,5.4vw,64px);font-weight:800;letter-spacing:-.005em}
+h3{font-size:25px;font-weight:700}
+p{margin:0 0 1em;max-width:62ch}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;align-items:end;margin-bottom:36px}
+.intro p{color:var(--soft);margin:0}
+
+/* botões: retos, condensados, como placas de pista */
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;font:700 19px/1 "Barlow Condensed",sans-serif;letter-spacing:.01em;text-decoration:none;border:2px solid transparent;border-radius:2px}
+.btn.blue{background:var(--blue);color:#fff}.btn.blue:hover{background:var(--blue-d)}
+.btn.white{background:#fff;color:var(--navy)}.btn.white:hover{background:#dfe9ff}
+.btn.line{border-color:currentColor}.btn.line:hover{background:rgba(255,255,255,.12)}
+
+/* topo */
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:3px solid var(--blue)}
+.bar{display:flex;align-items:center;gap:20px;padding:8px max(5vw,18px);max-width:1300px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.brand img{width:42px}
+.brand b{font:800 28px/1 "Barlow Condensed",sans-serif;color:var(--navy)}
+:root[data-theme=dark] .brand b{color:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .brand b{color:#fff}}
+nav ul{display:flex;list-style:none;margin:0;padding:0}
+nav a{display:block;padding:12px 12px;text-decoration:none;font:600 18px/1 "Barlow Condensed",sans-serif}
+nav a:hover{color:var(--light);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.menu{display:none;background:none;border:2px solid var(--line);color:inherit;min-height:44px;padding:0 14px;font:700 17px "Barlow Condensed",sans-serif}
+
+/* hero */
+.hero{position:relative;color:#fff;background:var(--navy);overflow:hidden}
+.hero .photo{position:absolute;inset:0;background:var(--navy) url(img/hero.webp) 60% 30%/cover;filter:grayscale(1) contrast(1.15)}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,rgba(9,28,78,.95) 0%,rgba(13,42,110,.78) 45%,rgba(29,79,191,.5) 100%)}
+.hero .in{position:relative;z-index:1;max-width:1300px;margin:0 auto;padding:clamp(64px,9vw,128px) max(5vw,18px) clamp(110px,12vw,150px)}
+.hero h1{font-size:clamp(64px,11.5vw,168px);font-weight:800;line-height:.86;letter-spacing:-.02em}
+.hero h1 i{display:block;font-weight:800;color:#bcd2ff}
+.hero .txt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;margin-top:34px;max-width:900px}
+.hero blockquote{margin:0;font:italic 600 24px/1.25 "Barlow Condensed",sans-serif}
+.hero blockquote cite{display:block;font:500 15px Barlow,sans-serif;opacity:.75;margin-top:8px}
+.hero .txt p{margin:0;opacity:.92}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+
+/* súmula de resultados */
+.results{position:relative;padding-top:0}
+.crest{position:absolute;right:max(5vw,18px);top:clamp(-210px,-15vw,-120px);width:clamp(150px,19vw,250px);filter:drop-shadow(0 16px 26px rgba(4,16,48,.45));z-index:2}
+.sheet{background:var(--bg);position:relative;z-index:1;margin-top:-64px;border-top:8px solid var(--blue);box-shadow:0 24px 60px -30px rgba(13,42,110,.5)}
+.sheet .top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline;padding:26px 28px 14px;padding-right:clamp(28px,22vw,290px)}
+.sheet .top h2{font-size:clamp(32px,3.6vw,44px)}
+.sheet .top span{color:var(--soft);font-size:15px}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font:600 15px Barlow,sans-serif;color:var(--soft);padding:10px 28px;border-bottom:2px solid var(--ink)}
+td{padding:16px 28px;border-bottom:1px solid var(--line);vertical-align:baseline}
+td.who{font:700 22px/1.15 "Barlow Condensed",sans-serif}
+td.mark{text-align:right;font:800 30px/1 "Barlow Condensed",sans-serif;color:var(--light);white-space:nowrap;font-variant-numeric:tabular-nums}
+td.mark small{display:block;font:500 14px Barlow,sans-serif;color:var(--soft);margin-top:4px}
+th.r{text-align:right}
+
+/* quem somos */
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px)}
+.about .big{font-size:clamp(20px,1.9vw,24px);line-height:1.45;margin:22px 0 32px}
+.mv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;border-top:2px solid var(--ink);padding-top:22px}
+.mv h3{color:var(--light);margin-bottom:8px}
+.mv p{font-size:16px;color:var(--soft)}
+.ph{margin:0;display:flex;flex-direction:column}.ph img{width:100%;flex:1;min-height:420px;object-fit:cover}.ph figcaption{font-size:13px;color:var(--soft);padding-top:8px}
+.mosaic figcaption{max-width:calc(100% - 8px)}
+
+/* valores em raias */
+.values{background:var(--navy);color:#fff}
+.lanes{border-top:2px solid #fff;margin-top:36px}
+.lane{display:grid;grid-template-columns:64px minmax(0,.9fr) minmax(0,1.4fr);gap:20px;align-items:baseline;padding:20px 0;border-bottom:2px solid rgba(255,255,255,.85)}
+.lane .cond{font-size:42px;font-weight:800;color:#8fb4ff}
+.lane h3{font-size:28px}
+.lane p{margin:0;color:#d5e0fa;font-size:16px}
+
+/* mosaico */
+.mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(150px,17vw,230px);gap:8px;margin-top:36px}
+.mosaic figure{margin:0;position:relative;overflow:hidden}
+.mosaic figure:first-child{grid-column:span 2;grid-row:span 2}
+.mosaic img{width:100%;height:100%;object-fit:cover}
+.mosaic figcaption{position:absolute;left:0;bottom:0;background:var(--navy);color:#fff;font:600 16px "Barlow Condensed",sans-serif;padding:6px 12px}
+
+/* notícias */
+.news{background:var(--sky)}
+.feed{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.feed li{display:grid;grid-template-columns:100px 150px minmax(0,1fr) auto;gap:8px 24px;padding:22px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.feed .th{width:150px;aspect-ratio:4/3;object-fit:cover;align-self:start}.feed .th.none{background:var(--navy);display:grid;place-items:center}.feed .th.none img{width:46%}
+.feed time{font:800 24px/1 "Barlow Condensed",sans-serif;color:var(--light);white-space:nowrap}
+.feed .ev{font-size:15px;font-weight:600;color:var(--soft)}
+.feed h3{font-size:26px;margin:2px 0 6px}
+.feed p{font-size:16px;color:var(--soft);margin:0}
+.feed a{font-size:15px;font-weight:600;color:var(--light);white-space:nowrap}
+.more{margin-top:24px;background:none;color:var(--ink);cursor:pointer}
+
+/* institucional */
+.inst{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px)}
+.docs{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.docs a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.docs a:hover h3{color:var(--light)}
+.docs p{grid-column:1;margin:0;font-size:15px;color:var(--soft)}
+.docs span{grid-row:1/3;grid-column:2;align-self:center;font:600 16px "Barlow Condensed",sans-serif;color:var(--light)}
+.side p{color:var(--soft)}
+
+
+/* onde treinar */
+.where{background:var(--sky)}
+.where .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:center}
+.oval{width:100%;height:auto}
+.where h3{color:var(--light);margin-top:20px}
+.where address{font-style:normal;font-size:21px;margin:8px 0 24px}
+
+footer{background:var(--navy);color:#cdd8f2;padding:40px max(5vw,18px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 32px;justify-content:space-between;align-items:center}
+footer img{width:56px}
+footer .f1{display:flex;gap:14px;align-items:center}
+footer b{color:#fff;font:700 21px "Barlow Condensed",sans-serif}
+footer small{display:block;font-size:13px;opacity:.8;margin-top:2px}
+
+@media(max-width:1000px){
+  nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);border-bottom:3px solid var(--blue);padding:8px max(5vw,18px)}
+  nav.open{display:block}nav ul{flex-direction:column}
+  .menu{display:inline-block}.bar>.btn{display:none}
+}
+@media(max-width:780px){
+  .hero .txt,.intro,.about,.mv,.inst,.where .in{grid-template-columns:1fr}
+  .crest{position:relative;top:auto;right:auto;margin:-90px 0 0 auto;width:130px}
+  .sheet{margin-top:-20px}.sheet .top{padding-right:28px}
+  .ph img{min-height:0;aspect-ratio:4/3;flex:none}
+  .lane{grid-template-columns:48px minmax(0,1fr)}.lane p{grid-column:2}
+  .mosaic{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .feed li{grid-template-columns:96px minmax(0,1fr)}.feed .th{width:96px;grid-row:2/4}.feed time{grid-column:1/3}.feed li>div,.feed li>a{grid-column:2}
+  table thead{display:none}
+  tr{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:14px 20px;border-bottom:1px solid var(--line)}
+  td{padding:2px 0;border:0}td.mark{grid-row:1/4;grid-column:2;align-self:center;padding-left:12px}
+  td.ev{font-size:15px;color:var(--soft)}
+}
+@media(prefers-reduced-motion:no-preference){.hero h1{animation:go .8s cubic-bezier(.2,.8,.2,1) both}@keyframes go{from{opacity:0;transform:translateX(-48px)}to{opacity:1;transform:none}}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header>
+  <div class="bar">
+    <a class="brand" href="#inicio"><img src="img/aamar-brasao.webp" alt=""><b>AAMAR</b></a>
+    <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Principal"><ul>
+      <li><a href="#resultados">Resultados</a></li>
+      <li><a href="#quem-somos">Quem somos</a></li>
+      <li><a href="#noticias">Notícias</a></li>
+      <li><a href="#institucional">Institucional</a></li>
+      <li><a href="https://aamar-institucional.jaquestar.chatgpt.site/calendario/">Calendário</a></li>
+      <li><a href="#onde-treinar">Onde treinar</a></li>
+    </ul></nav>
+    <a class="btn blue" href="https://presenca-atletismo-marilia.heatedaria4.chatgpt.site/">Acessar treinos</a>
+  </div>
+</header>
+
+<main id="conteudo">
+<section class="hero" id="inicio">
+  <div class="photo" role="img" aria-label="Atleta de Marília em prova de velocidade no Circuito Paulista Open"></div>
+  <div class="in">
+    <h1>Atletismo <i>em Marília.</i></h1>
+    <div class="txt">
+      <blockquote>“A diferença entre o impossível e o possível está na determinação.”<cite>Usain Bolt</cite></blockquote>
+      <p>Na pista, cada atleta faz seu caminho. Com uma comunidade que acredita, ele pode ir mais longe. A AAMAR trabalha hoje, com formação, compromisso e consistência, para desenvolver o atletismo de amanhã.</p>
+    </div>
+    <div class="ctas">
+      <a class="btn white" href="https://presenca-atletismo-marilia.heatedaria4.chatgpt.site/">Acessar Treinos Atletismo</a>
+      <a class="btn line" href="https://instalar-treinos-atletismo.heatedaria4.chatgpt.site/">Como instalar o app</a>
+    </div>
+  </div>
+</section>
+
+<section class="band results" id="resultados" aria-labelledby="t-res">
+  <div class="wrap" style="position:relative">
+    <img class="crest" src="img/aamar-brasao.webp" alt="Brasão da Associação de Atletismo Mariliense">
+    <div class="sheet">
+      <div class="top"><h2 id="t-res">Resultados de 2026</h2><span>Atletas de Marília em competições estaduais e nacionais</span></div>
+      <table>
+        <thead><tr><th>Atleta ou equipe</th><th>Prova e competição</th><th class="r">Marca</th></tr></thead>
+        <tbody id="res"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="quem-somos" aria-labelledby="t-quem" style="padding-top:0">
+  <div class="wrap about">
+    <div>
+      <h2 id="t-quem">Quem somos</h2>
+      <p class="big">A AAMAR, Associação de Atletismo Mariliense, existe para promover e desenvolver o atletismo em Marília, incentivando sua prática e fortalecendo a modalidade na cidade.</p>
+      <div class="mv">
+        <div><h3>Missão</h3><p>Promover a prática e o desenvolvimento do atletismo em Marília, criando oportunidades para quem quer começar e apoiando quem quer evoluir. Reunimos atletas, famílias, treinadores e parceiros para que cada pessoa encontre seu lugar no esporte.</p></div>
+        <div><h3>Visão</h3><p>Ser referência na formação de atletas e no fortalecimento do atletismo, fazendo de Marília uma cidade onde mais pessoas possam chegar à pista, permanecer no esporte e alcançar novas conquistas.</p></div>
+      </div>
+    </div>
+    <figure class="ph"><img src="img/equipe.webp" alt="Atletas e treinadores do atletismo de Marília com novos materiais esportivos no ginásio"><figcaption>Equipe do atletismo de Marília. Foto: Prefeitura de Marília</figcaption></figure>
+  </div>
+</section>
+
+<section class="band values" aria-labelledby="t-valores">
+  <div class="wrap">
+    <h2 id="t-valores">Nossos valores</h2>
+    <div class="lanes" id="lanes"></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t-fotos">
+  <div class="wrap">
+    <div class="intro"><h2 id="t-fotos">Na pista</h2><p>Atletas de Marília em competições de 2026, das categorias de base ao Master.</p></div>
+    <div class="mosaic">
+      <figure><img src="img/mn-sub16-1.webp" alt="Atleta de Marília saltando barreira no Paulista Sub-16"><figcaption>80 m com barreiras, Paulista Sub-16</figcaption></figure>
+      <figure><img src="img/n-circuito2.webp" alt="Atletas de Marília no pódio do I Circuito Paulista Open"><figcaption>Pódio no Circuito Paulista Open</figcaption></figure>
+      <figure><img src="img/n-master1.webp" alt="Atletas Master de Marília com medalhas"><figcaption>Taça Brasil Master</figcaption></figure>
+      <figure><img src="img/mn-sub18-og.webp" alt="Atleta de Marília no salto com vara"><figcaption>Salto com vara</figcaption></figure>
+      <figure><img src="img/n-master5.webp" alt="Delegação Master de Marília reunida na arquibancada"><figcaption>Delegação Master</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band news" id="noticias" aria-labelledby="t-news">
+  <div class="wrap">
+    <div class="intro"><h2 id="t-news">Notícias</h2><p>As conquistas do atletismo de Marília em 2026, na imprensa local e nos canais oficiais.</p></div>
+    <ul class="feed" id="feed"></ul>
+    <button class="btn line more" type="button" id="moreBtn">Ver todas as notícias</button>
+  </div>
+</section>
+
+<section class="band" id="institucional" aria-labelledby="t-inst">
+  <div class="wrap inst">
+    <div class="side">
+      <h2 id="t-inst">Institucional</h2>
+      <p style="margin-top:18px">Os documentos que organizam a associação, abertos para atletas, famílias e parceiros.</p>
+      <div class="ctas">
+        <a class="btn blue" href="https://aamar-institucional.jaquestar.chatgpt.site/calendario/">Calendário anual</a>
+        <a class="btn line" href="https://aamar-institucional.jaquestar.chatgpt.site/atletas/">Atletas</a>
+      </div>
+    </div>
+    <ul class="docs" id="docs"></ul>
+  </div>
+</section>
+
+<section class="band where" id="onde-treinar" aria-labelledby="t-onde">
+  <div class="wrap in">
+    <svg class="oval" viewBox="0 0 520 300" role="img" aria-label="Desenho da pista de atletismo">
+      <rect x="10" y="10" width="500" height="280" rx="140" fill="#c63d2a"/>
+      <g fill="none" stroke="#fff" stroke-width="2" opacity=".9">
+        <rect x="24" y="24" width="472" height="252" rx="126"/>
+        <rect x="38" y="38" width="444" height="224" rx="112"/>
+        <rect x="52" y="52" width="416" height="196" rx="98"/>
+        <rect x="66" y="66" width="388" height="168" rx="84"/>
+      </g>
+      <rect x="80" y="80" width="360" height="140" rx="70" fill="#3c9a62"/>
+      <rect x="80" y="80" width="360" height="140" rx="70" fill="none" stroke="#fff" stroke-width="2"/>
+      <path d="M260 80v140" stroke="#fff" stroke-width="2" opacity=".6"/>
+      <circle cx="260" cy="150" r="22" fill="none" stroke="#fff" stroke-width="2" opacity=".6"/>
+      <path d="M330 10v70" stroke="#fff" stroke-width="5"/>
+      <circle cx="330" cy="45" r="13" fill="#ffd23f" stroke="#141821" stroke-width="3"/>
+    </svg>
+    <div>
+      <h2 id="t-onde">Onde treinar</h2>
+      <h3>Pista Pedro Sola</h3>
+      <address>Rua Nicolino Roseli, 825<br>Marília, SP</address>
+      <a class="btn blue" href="https://www.google.com/maps/search/?api=1&query=Est%C3%A1dio%20Pedro%20Rojo%20Lozano%20Sola%2C%20Rua%20Nicolino%20Roseli%2C%20825%2C%20Mar%C3%ADlia%2C%20SP">Abrir no Google Maps</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f1"><img src="img/aamar-brasao.webp" alt=""><div><b>Associação de Atletismo Mariliense</b><small>CNPJ 04.804.341/0001-70, Marília, SP</small><small>Fotos: Prefeitura de Marília, Marília Notícia e Federação Paulista de Atletismo</small></div></div>
+    <a class="btn white" href="https://presenca-atletismo-marilia.heatedaria4.chatgpt.site/">Acessar Treinos Atletismo</a>
+  </div>
+</footer>
+
+<script>
+{
+const res=[
+ ["Victor Olivetti","100 m rasos","Paulista Sub-23, Bragança Paulista","10,85 s","2º na Final B"],
+ ["Valentine Primaz","Lançamento do dardo","JEESP Sub-14, São Bernardo do Campo","35,87 m","1º lugar"],
+ ["Yoná Taiara","Martelo e disco","Jogos Abertos do Interior","Prata e bronze","2 pódios"],
+ ["Equipe Master","Várias provas","VI Taça Brasil Master, São Paulo","7 medalhas",""],
+ ["Equipe masculina","Classificação geral","JOMI, Assis","Campeã","3 ouros, 3 pratas, 1 bronze"]];
+document.getElementById('res').innerHTML=res.map(r=>`<tr><td class="who">${r[0]}</td><td class="ev">${r[1]}<br><span style="color:var(--soft);font-size:15px">${r[2]}</span></td><td class="mark">${r[3]}${r[4]?`<small>${r[4]}</small>`:''}</td></tr>`).join('');
+
+const values=[
+ ["Parceria","Atletas, famílias, treinadores e comunidade constroem juntos as oportunidades no esporte."],
+ ["Respeito e acolhimento","Cada pessoa merece ser ouvida e apoiada, em qualquer etapa da sua trajetória."],
+ ["Igualdade de oportunidades","Queremos que mais pessoas tenham acesso ao atletismo e a condições para evoluir."],
+ ["Ética e transparência","Agimos com critérios claros e responsabilidade nas decisões e no uso dos recursos."],
+ ["Cuidado com os atletas","Valorizamos a saúde, a segurança e o bem-estar, com atenção especial às crianças e aos adolescentes."],
+ ["Dedicação e espírito esportivo","Reconhecemos o esforço de cada treino e celebramos as conquistas individuais e coletivas."]];
+document.getElementById('lanes').innerHTML=values.map((v,i)=>`<div class="lane"><span class="cond">${i+1}</span><h3>${v[0]}</h3><p>${v[1]}</p></div>`).join('');
+
+const news=[
+ ["12 nov.","Taça Brasil Master","Sete medalhas para Marília na Taça Brasil Master","A delegação mariliense subiu ao pódio sete vezes na sexta edição da competição nacional, realizada em São Paulo.","Prefeitura de Marília","https://www.marilia.sp.gov.br/portal/noticias/0/3/17745/atletismo-de-marilia-conquista-sete-medalhas-na-vi-taca-brasil-master-em-sao-paulo/","n-master3"],
+ ["13 out.","Jogos Abertos do Interior","Dois pódios nas provas de lançamento","Yoná Taiara conquistou prata no lançamento do martelo e bronze no lançamento do disco para Marília.","Prefeitura de Marília","https://www.marilia.sp.gov.br/portal/noticias/0/3/17575/marilia-conquista-primeiras-medalhas-nos-jogos-abertos-do-interior-e-segue-em-busca-de-novos-resultados","n-jogosabertos2"],
+ ["1º out.","Paulista Sub-16","Quatro medalhas no Paulista Sub-16","Em Pindamonhangaba, Marília conquistou um ouro nos 80 m com barreiras, além de uma prata e dois bronzes no lançamento do dardo.","Marília Notícia","https://marilianoticia.com.br/mariliaeregiao/marilia-conquista-quatro-medalhas-no-campeonato-paulista-de-atletismo/","mn-sub16-2"],
+ ["23 set.","Troféu Bandeirantes","Quatro medalhas no Troféu Bandeirantes","Atletas da equipe municipal de Marília conquistaram quatro medalhas na competição.","Esporte de Marília","https://esporte.marilia.sp.gov.br/noticias/atletas-da-selj-marilia-conquistam-quatro-medalhas-no-trofeu-bandeirantes-de-atletismo/805",""],
+ ["16 set.","JEESP Sub-14","Valentine Primaz vence o lançamento do dardo nos JEESP","Na seletiva estadual de junho, em São Bernardo do Campo, a atleta venceu o lançamento do dardo com 35,87 m.","Prefeitura de Marília","https://www.marilia.sp.gov.br/portal/noticias/0/3/17443/atleta-da-selj-marilia-representa-sao-paulo-nos-jogos-escolares-brasileiros/","n-jeesp2"],
+ ["5 ago.","Paulista Sub-18","Marília conquista três medalhas no Paulista Sub-18","A equipe municipal conquistou um ouro, uma prata e um bronze no campeonato disputado no Centro Olímpico, em São Paulo.","Marília Notícia","https://marilianoticia.com.br/esportes/marilia-conquista-ouro-prata-e-bronze-no-campeonato-paulista-sub-18-de-atletismo/","mn-sub18-dardo"],
+ ["1º jul.","Jogos da Melhor Idade","Título geral masculino no atletismo dos JOMI","Marília venceu a disputa masculina em Assis com três ouros, três pratas e um bronze. A equipe feminina conquistou duas pratas.","Marília Notícia","https://marilianoticia.com.br/esportes/marilia-conquista-titulo-do-atletismo-masculino-e-mantem-3o-lugar-no-jomi-2026/","mn-jomi1"],
+ ["12 jun.","Jogos Abertos da Juventude","Dois vice-campeonatos por equipe em Barretos","Marília ficou em segundo lugar na classificação geral do atletismo feminino e do masculino.","Prefeitura de Marília","https://www.marilia.sp.gov.br/portal/noticias/0/3/16935/atletismo-de-marilia-conquista-vice-campeonato-geral-feminino-e-masculino-nos-jogos-abertos-da-juventude-em-barretos/","n-barretos1"],
+ ["23–24 mai.","Paulista Sub-23","Victor Olivetti corre os 100 m em 10,85 s","O atleta de Marília foi 2º na Final B dos 100 m rasos no Campeonato Paulista Sub-23, em Bragança Paulista.","World Athletics","https://worldathletics.org/competition/calendar-results/results/7241210","mn-sub18-victor"],
+ ["31 mar.","II Circuito Paulista Open","Ouro nos 800 m e prata nos 400 m com barreiras","A equipe de Marília conquistou dois pódios na segunda etapa do circuito, disputada no Centro Olímpico, em São Paulo.","Marília Notícia","https://marilianoticia.com.br/esportes/atletismo-de-marilia-conquista-ouro-e-prata-no-circuito-paulista-open/","mn-circuito2-3"],
+ ["10 mar.","I Circuito Paulista Open","Duas medalhas de Marília no lançamento do dardo","A equipe municipal começou o circuito estadual com ouro na categoria Sub-20 e bronze na Sub-18.","Prefeitura de Marília","https://www.marilia.sp.gov.br/portal/noticias/0/3/16332/marilia-conquista-duas-medalhas-no-i-circuito-paulista-open-de-atletismo-2026","n-circuito1"]];
+const feed=document.getElementById('feed'),more=document.getElementById('moreBtn');
+let all=false;
+const render=()=>{feed.innerHTML=(all?news:news.slice(0,5)).map(n=>`<li><time>${n[0]}</time>${n[6]?`<img class="th" src="img/${n[6]}.webp" alt="Foto da notícia: ${n[2]}">`:'<span class="th none"><img src="img/aamar-brasao.webp" alt=""></span>'}<div><span class="ev">${n[1]}</span><h3>${n[2]}</h3><p>${n[3]}</p></div><a href="${n[5]}">Ler em ${n[4]}</a></li>`).join('');more.textContent=all?'Mostrar menos':'Ver todas as notícias';};
+more.addEventListener('click',()=>{all=!all;render();});
+render();
+
+const docs=[["Estatuto Social","Estrutura, finalidades e regras de funcionamento da associação."],["Regimento Interno","Normas para a organização e as atividades da AAMAR."],["Código de Conduta e Ética","Princípios de convivência e conduta nas atividades da associação."],["Prestação de Contas","Relatórios sobre a aplicação dos recursos da associação."]];
+document.getElementById('docs').innerHTML=docs.map(d=>`<li><a href="https://aamar-institucional.jaquestar.chatgpt.site/institucional/"><h3>${d[0]}</h3><p>${d[1]}</p><span>Abrir documento</span></a></li>`).join('');
+
+const mb=document.getElementById('menuBtn'),nav=document.getElementById('nav');
+mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o);});
+nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');mb.setAttribute('aria-expanded',false);}});
+}
+</script>
+</body>
+</html>
