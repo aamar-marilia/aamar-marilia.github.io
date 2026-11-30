@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendário | AAMAR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header>
+  <div class="bar">
+    <a class="brand" href="../"><img src="../img/aamar-brasao.webp" alt=""><b>AAMAR</b></a>
+    <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Principal"><ul>
+      <li><a href="../#resultados">Resultados</a></li>
+      <li><a href="../#quem-somos">Quem somos</a></li>
+      <li><a href="../#noticias">Notícias</a></li>
+      <li><a href="../#institucional">Institucional</a></li>
+      <li><a href="./" aria-current="page">Calendário</a></li>
+      <li><a href="../atletas/">Atletas</a></li>
+      <li><a href="../#local-de-treino">Local de treino</a></li>
+    </ul></nav>
+    <a class="btn blue" href="https://presenca-atletismo-marilia.heatedaria4.chatgpt.site/">Acessar treinos</a>
+  </div>
+</header>
+
+<main id="conteudo">
+<section class="page-head">
+  <div class="wrap">
+    <h1>Calendário</h1>
+    <p>Competições e atividades do atletismo de Marília. Escolha o mês para ver o que está marcado.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap cal">
+    <div>
+      <div class="cal-bar">
+        <h2 id="period">Mês</h2>
+        <button type="button" id="prev" aria-label="Mês anterior">‹</button>
+        <select id="month" aria-label="Mês"></select>
+        <select id="year" aria-label="Ano"></select>
+        <button type="button" id="next" aria-label="Próximo mês">›</button>
+      </div>
+      <table class="grid" aria-describedby="period">
+        <thead><tr><th>Seg</th><th>Ter</th><th>Qua</th><th>Qui</th><th>Sex</th><th>Sáb</th><th>Dom</th></tr></thead>
+        <tbody id="days"></tbody>
+      </table>
+      <div class="legend"><span>Competição</span><span class="res">Resultado divulgado</span></div>
+    </div>
+    <div>
+      <h2 style="font-size:clamp(30px,3.4vw,40px);margin-bottom:16px">Neste mês</h2>
+      <ul class="ev-list" id="events"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="band news" aria-labelledby="t-ano">
+  <div class="wrap">
+    <div class="intro"><h2 id="t-ano">Todas de <span id="yearLabel">2026</span></h2><p>Lista completa do ano selecionado, em ordem de data.</p></div>
+    <ul class="ev-list" id="yearList"></ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f1"><img src="../img/aamar-brasao.webp" alt=""><div><b>Associação de Atletismo Mariliense</b><small>CNPJ 04.804.341/0001-70, Marília, SP</small></div></div>
+    <a class="btn white" href="https://presenca-atletismo-marilia.heatedaria4.chatgpt.site/">Acessar Treinos Atletismo</a>
+  </div>
+</footer>
+
+<script>
+{
+/* Para adicionar um evento, inclua uma linha nesta lista:
+   {inicio:"AAAA-MM-DD", fim:"AAAA-MM-DD" (opcional), tipo:"competicao" ou "resultado", titulo:"...", local:"...", link:"..." (opcional)} */
+const events=[
+ {inicio:"2026-03-10",tipo:"resultado",titulo:"I Circuito Paulista Open",local:"Centro Olímpico, São Paulo",nota:"Ouro no dardo Sub-20 e bronze no Sub-18",link:"https://www.marilia.sp.gov.br/portal/noticias/0/3/16332/marilia-conquista-duas-medalhas-no-i-circuito-paulista-open-de-atletismo-2026"},
+ {inicio:"2026-03-31",tipo:"resultado",titulo:"II Circuito Paulista Open",local:"Centro Olímpico, São Paulo",nota:"Ouro nos 800 m e prata nos 400 m com barreiras",link:"https://marilianoticia.com.br/esportes/atletismo-de-marilia-conquista-ouro-e-prata-no-circuito-paulista-open/"},
+ {inicio:"2026-05-23",fim:"2026-05-24",tipo:"competicao",titulo:"Campeonato Paulista Sub-23",local:"Bragança Paulista",nota:"Victor Olivetti: 10,85 s nos 100 m",link:"https://worldathletics.org/competition/calendar-results/results/7241210"},
+ {inicio:"2026-06-12",tipo:"resultado",titulo:"Jogos Abertos da Juventude",local:"Barretos",nota:"Vice-campeonato geral feminino e masculino",link:"https://www.marilia.sp.gov.br/portal/noticias/0/3/16935/atletismo-de-marilia-conquista-vice-campeonato-geral-feminino-e-masculino-nos-jogos-abertos-da-juventude-em-barretos/"},
+ {inicio:"2026-07-01",tipo:"resultado",titulo:"Jogos da Melhor Idade (JOMI)",local:"Assis",nota:"Título geral masculino no atletismo",link:"https://marilianoticia.com.br/esportes/marilia-conquista-titulo-do-atletismo-masculino-e-mantem-3o-lugar-no-jomi-2026/"},
+ {inicio:"2026-08-05",tipo:"resultado",titulo:"Campeonato Paulista Sub-18",local:"Centro Olímpico, São Paulo",nota:"Um ouro, uma prata e um bronze",link:"https://marilianoticia.com.br/esportes/marilia-conquista-ouro-prata-e-bronze-no-campeonato-paulista-sub-18-de-atletismo/"},
+ {inicio:"2026-09-16",tipo:"resultado",titulo:"JEESP Sub-14",local:"São Bernardo do Campo",nota:"Valentine Primaz vence o dardo com 35,87 m",link:"https://www.marilia.sp.gov.br/portal/noticias/0/3/17443/atleta-da-selj-marilia-representa-sao-paulo-nos-jogos-escolares-brasileiros/"},
+ {inicio:"2026-09-23",tipo:"resultado",titulo:"Troféu Bandeirantes",local:"",nota:"Quatro medalhas",link:"https://esporte.marilia.sp.gov.br/noticias/atletas-da-selj-marilia-conquistam-quatro-medalhas-no-trofeu-bandeirantes-de-atletismo/805"},
+ {inicio:"2026-10-01",tipo:"resultado",titulo:"Campeonato Paulista Sub-16",local:"Pindamonhangaba",nota:"Quatro medalhas",link:"https://marilianoticia.com.br/mariliaeregiao/marilia-conquista-quatro-medalhas-no-campeonato-paulista-de-atletismo/"},
+ {inicio:"2026-10-13",tipo:"resultado",titulo:"Jogos Abertos do Interior",local:"",nota:"Yoná Taiara: prata no martelo e bronze no disco",link:"https://www.marilia.sp.gov.br/portal/noticias/0/3/17575/marilia-conquista-primeiras-medalhas-nos-jogos-abertos-do-interior-e-segue-em-busca-de-novos-resultados"},
+ {inicio:"2026-11-12",tipo:"resultado",titulo:"VI Taça Brasil Master",local:"São Paulo",nota:"Sete medalhas",link:"https://www.marilia.sp.gov.br/portal/noticias/0/3/17745/atletismo-de-marilia-conquista-sete-medalhas-na-vi-taca-brasil-master-em-sao-paulo/"}
+];
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const year=$('year'),month=$('month'),days=$('days'),list=$('events'),yearList=$('yearList');
+const now=new Date();
+const minY=2026,maxY=Math.max(2028,now.getFullYear()+1);
+for(let y=minY;y<=maxY;y++)year.add(new Option(y,y));
+const mf=new Intl.DateTimeFormat('pt-BR',{month:'long'});
+for(let m=0;m<12;m++)month.add(new Option(mf.format(new Date(2026,m,1)),m));
+const startY=Math.min(Math.max(now.getFullYear(),minY),maxY);
+year.value=startY;month.value=startY===now.getFullYear()?now.getMonth():0;
+const iso=(y,m,d)=>`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+const covers=(e,day)=>day>=e.inicio&&day<=(e.fim||e.inicio);
+const fmt=e=>{const a=e.inicio.slice(8)+'/'+e.inicio.slice(5,7);return e.fim&&e.fim!==e.inicio?`${e.inicio.slice(8)}–${e.fim.slice(8)}/${e.fim.slice(5,7)}`:a};
+const tag=e=>e.tipo==='competicao'?'<span class="tag">Competição</span>':'<span class="tag res">Resultado divulgado</span>';
+const item=e=>`<li><time>${esc(fmt(e))}</time><div>${tag(e)}<h3>${esc(e.titulo)}</h3><p>${esc([e.local,e.nota].filter(Boolean).join('. '))}</p>${e.link?`<a href="${esc(e.link)}">Ver notícia</a>`:''}</div></li>`;
+function render(){
+  const y=+year.value,m=+month.value,first=new Date(y,m,1),last=new Date(y,m+1,0).getDate(),off=(first.getDay()+6)%7;
+  const pt=new Intl.DateTimeFormat('pt-BR',{month:'long',year:'numeric'}).format(first);$('period').textContent=pt.charAt(0).toUpperCase()+pt.slice(1);
+  const ym=`${y}-${String(m+1).padStart(2,'0')}`;
+  const vis=events.filter(e=>e.inicio.slice(0,7)<=ym&&(e.fim||e.inicio).slice(0,7)>=ym).sort((a,b)=>a.inicio.localeCompare(b.inicio));
+  const today=iso(now.getFullYear(),now.getMonth(),now.getDate());
+  let html='';
+  for(let s=0;s<off+last;s+=7){html+='<tr>';for(let i=0;i<7;i++){const d=s+i-off+1;if(d<1||d>last){html+='<td class="out"></td>';continue}
+    const key=iso(y,m,d),evs=vis.filter(e=>covers(e,key));
+    html+=`<td class="${key===today?'today':''}">${d}${evs.map(e=>`<span class="dot ${e.tipo==='competicao'?'':'res'}" title="${esc(e.titulo)}">${esc(e.titulo)}</span>`).join('')}</td>`}html+='</tr>'}
+  days.innerHTML=html;
+  list.innerHTML=vis.length?vis.map(item).join(''):'<li style="display:block"><div class="empty"><h3>Nenhum evento neste mês</h3>Quando houver competições confirmadas, elas aparecem aqui.</div></li>';
+  const all=events.filter(e=>e.inicio.startsWith(y+'-')).sort((a,b)=>a.inicio.localeCompare(b.inicio));
+  $('yearLabel').textContent=y;
+  yearList.innerHTML=all.length?all.map(item).join(''):'<li style="display:block"><div class="empty"><h3>Calendário de '+y+' em preparação</h3>As competições do ano serão adicionadas assim que forem confirmadas.</div></li>';
+  $('prev').disabled=y===minY&&m===0;$('next').disabled=y===maxY&&m===11;
+}
+const move=d=>{const t=new Date(+year.value,+month.value+d,1);year.value=t.getFullYear();month.value=t.getMonth();render()};
+year.addEventListener('change',render);month.addEventListener('change',render);
+$('prev').addEventListener('click',()=>move(-1));$('next').addEventListener('click',()=>move(1));
+render();
+const mb=$('menuBtn'),nav=$('nav');
+mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+}
+</script>
+</body>
+</html>
