@@ -40,12 +40,12 @@ nav a:hover{color:var(--light);text-decoration:underline;text-underline-offset:6
 
 /* hero */
 .hero{position:relative;color:#fff;background:var(--navy);overflow:hidden}
-.hero .photo{position:absolute;inset:0;background:var(--navy) url(img/hero.webp) 60% 30%/cover;filter:grayscale(1) contrast(1.15)}
-.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,rgba(9,28,78,.95) 0%,rgba(13,42,110,.78) 45%,rgba(29,79,191,.5) 100%)}
+.hero .photo{position:absolute;top:0;bottom:0;right:0;width:62%;background:var(--navy) url(../img/hero.webp) 15% 18%/cover;filter:saturate(.55) contrast(1.05)}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--navy) 0%,var(--navy) 38%,rgba(13,42,110,.55) 52%,rgba(29,79,191,.18) 75%,rgba(29,79,191,.08) 100%)}
 .hero .in{position:relative;z-index:1;max-width:1300px;margin:0 auto;padding:clamp(64px,9vw,128px) max(5vw,18px) clamp(110px,12vw,150px)}
 .hero h1{font-size:clamp(64px,11.5vw,168px);font-weight:800;line-height:.86;letter-spacing:-.02em}
 .hero h1 i{display:block;font-weight:800;color:#bcd2ff}
-.hero .txt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;margin-top:34px;max-width:900px}
+.hero .txt{display:grid;gap:18px;margin-top:34px;max-width:520px}
 .hero blockquote{margin:0;font:italic 600 24px/1.25 "Barlow Condensed",sans-serif}
 .hero blockquote cite{display:block;font:500 15px Barlow,sans-serif;opacity:.75;margin-top:8px}
 .hero .txt p{margin:0;opacity:.92}
@@ -132,6 +132,7 @@ footer small{display:block;font-size:13px;opacity:.8;margin-top:2px}
   .menu{display:inline-block}.bar>.btn{display:none}
 }
 @media(max-width:780px){
+  .hero .photo{width:100%;background-position:43% 15%}.hero::after{background:linear-gradient(180deg,rgba(13,42,110,.55) 0%,rgba(13,42,110,.88) 55%,var(--navy) 100%)}
   .hero .txt,.intro,.about,.mv,.inst,.where .in{grid-template-columns:1fr}
   .crest{position:relative;top:auto;right:auto;margin:-90px 0 0 auto;width:130px}
   .sheet{margin-top:-20px}.sheet .top{padding-right:28px}
