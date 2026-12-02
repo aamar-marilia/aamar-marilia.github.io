@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://aamar-marilia.github.io/sitemap.xml
