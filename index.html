@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AAMAR | Atletismo em Marília</title>
 <meta name="description" content="Associação de Atletismo Mariliense: resultados, notícias, calendário de competições e local de treino do atletismo em Marília, SP.">
-<meta name="theme-color" content="#0d2a6e">
+<meta name="theme-color" content="#0a2463">
 <link rel="canonical" href="https://aamar-marilia.github.io/">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
@@ -39,8 +39,9 @@
     <nav id="nav" aria-label="Principal"><ul>
       <li><a href="#resultados">Resultados</a></li>
       <li><a href="#quem-somos">Quem somos</a></li>
+      <li><a href="#marilia">Marília no atletismo</a></li>
+      <li><a href="#fotos">Fotos</a></li>
       <li><a href="#noticias">Notícias</a></li>
-      <li><a href="#institucional">Institucional</a></li>
       <li><a href="calendario/">Calendário</a></li>
       <li><a href="atletas/">Atletas</a></li>
       <li><a href="#local-de-treino">Local de treino</a></li>
@@ -60,7 +61,7 @@
     </div>
     <div class="ctas">
       <a class="btn white" href="https://presenca-atletismo-marilia.heatedaria4.chatgpt.site/">Acessar Treinos Atletismo</a>
-      <a class="btn line" href="https://instalar-treinos-atletismo.heatedaria4.chatgpt.site/">Como instalar o app</a>
+      <a class="btn line" href="calendario/">Ver calendário 2027</a>
     </div>
   </div>
 </section>
@@ -88,7 +89,49 @@
         <div><h3>Visão</h3><p>Ser referência na formação de atletas e no fortalecimento do atletismo, fazendo de Marília uma cidade onde mais pessoas possam chegar à pista, permanecer no esporte e alcançar novas conquistas.</p></div>
       </div>
     </div>
-    <figure class="ph"><img loading="lazy" width="802" height="646" src="img/equipe-jogos-juventude.webp" alt="Equipe de atletismo de Marília com medalhas e troféu nos Jogos Abertos da Juventude, em Lençóis Paulista"><figcaption>Equipe de Marília nos Jogos Abertos da Juventude</figcaption></figure>
+    <figure class="ph zoomable"><button type="button" class="ph-btn" data-gal="0" aria-label="Ampliar foto: Equipe de Marília nos Jogos Abertos da Juventude"><img loading="lazy" width="802" height="646" src="img/equipe-jogos-juventude.webp" alt="Equipe de atletismo de Marília com medalhas e troféu nos Jogos Abertos da Juventude, em Lençóis Paulista"></button><figcaption>Equipe de Marília nos Jogos Abertos da Juventude</figcaption></figure>
+  </div>
+</section>
+
+<section class="band legacy" id="marilia" aria-labelledby="t-mar">
+  <div class="wrap legacy-in">
+    <div class="legacy-txt">
+      <h2 id="t-mar">Marília no mapa do atletismo</h2>
+      <p class="lead">A cidade tem tradição em uma das provas mais difíceis do esporte. Dois saltadores que começaram aqui chegaram à elite mundial do salto com vara.</p>
+      <ul class="facts">
+        <li><b>6,03 m</b><div><h3>Thiago Braz</h3><p>Cresceu em Marília. Campeão olímpico no Rio 2016 com 6,03 m, recorde olímpico da prova.</p></div></li>
+        <li><b>5,82 m</b><div><h3>Augusto Dutra</h3><p>Nascido em Marília em 1990. Chegou ao recorde sul-americano com 5,82 m e foi prata nos Jogos Pan-Americanos de Lima.</p></div></li>
+        <li><b>2019</b><div><h3>Sede dos Jogos Abertos</h3><p>Marília foi escolhida como sede dos 83º Jogos Abertos do Interior, a maior competição poliesportiva do estado.</p></div></li>
+      </ul>
+    </div>
+    <div class="vault" aria-labelledby="t-vault">
+      <div class="vault-head"><h3 id="t-vault">Do tamanho do salto</h3><p>Escolha uma marca ou arraste a barra para comparar com a altura de um atleta.</p></div>
+      <div class="vault-pick" role="group" aria-label="Escolher marca">
+        <button type="button" data-h="6.03" aria-pressed="true">Thiago Braz · 6,03 m</button>
+        <button type="button" data-h="5.82" aria-pressed="false">Augusto Dutra · 5,82 m</button>
+      </div>
+      <div class="vault-fig">
+        <svg id="vaultSvg" viewBox="0 0 360 520" role="img" aria-labelledby="vaultRead">
+          <g class="ticks"></g>
+          <rect x="0" y="480" width="360" height="40" fill="#c63d2a"/>
+          <rect x="0" y="480" width="360" height="3" fill="#fff" opacity=".8"/>
+          <g class="person" transform="translate(70 0)">
+            <circle cx="20" cy="368" r="14" fill="currentColor"/>
+            <rect x="6" y="384" width="28" height="56" rx="10" fill="currentColor"/>
+            <rect x="8" y="436" width="10" height="44" rx="4" fill="currentColor"/>
+            <rect x="22" y="436" width="10" height="44" rx="4" fill="currentColor"/>
+          </g>
+          <text x="90" y="350" class="person-lbl" text-anchor="middle">1,80 m</text>
+          <rect x="226" y="60" width="8" height="420" fill="#c9d6ee"/>
+          <rect x="326" y="60" width="8" height="420" fill="#c9d6ee"/>
+          <g id="bar" class="bar">
+            <rect x="214" y="-3" width="132" height="6" rx="3" fill="#ffd23f" stroke="#0a2463" stroke-width="1.5"/>
+          </g>
+        </svg>
+        <div class="vault-read" id="vaultRead" aria-live="polite"><span id="vaultVal">6,03 m</span><small id="vaultNote">Thiago Braz, ouro olímpico Rio 2016</small><small id="vaultX">3,4 vezes a altura do atleta</small></div>
+      </div>
+      <label class="vault-range"><span>Altura da barra</span><input type="range" id="vaultRange" min="1" max="6.2" step="0.01" value="6.03"></label>
+    </div>
   </div>
 </section>
 
@@ -99,16 +142,11 @@
   </div>
 </section>
 
-<section class="band" aria-labelledby="t-fotos">
+<section class="band" id="fotos" aria-labelledby="t-fotos">
   <div class="wrap">
-    <div class="intro"><h2 id="t-fotos">Na pista</h2><p>Atletas de Marília em competições de 2026, das categorias de base ao Master.</p></div>
-    <div class="mosaic">
-      <figure><img loading="lazy" width="900" height="600" src="img/mn-sub16-1.webp" alt="Atleta de Marília saltando barreira no Paulista Sub-16"><figcaption>80 m com barreiras, Paulista Sub-16</figcaption></figure>
-      <figure><img loading="lazy" width="800" height="716" src="img/n-circuito2.webp" alt="Atletas de Marília no pódio do I Circuito Paulista Open"><figcaption>Pódio no Circuito Paulista Open</figcaption></figure>
-      <figure><img loading="lazy" width="602" height="800" src="img/n-master1.webp" alt="Atletas Master de Marília com medalhas"><figcaption>Taça Brasil Master</figcaption></figure>
-      <figure><img loading="lazy" width="900" height="600" src="img/mn-sub18-og.webp" alt="Atleta de Marília no salto com vara"><figcaption>Salto com vara</figcaption></figure>
-      <figure><img loading="lazy" width="600" height="800" src="img/n-master5.webp" alt="Delegação Master de Marília reunida na arquibancada"><figcaption>Delegação Master</figcaption></figure>
-    </div>
+    <div class="intro"><h2 id="t-fotos">Na pista</h2><p>Atletas de Marília em competições de 2026, das categorias de base ao Master. Toque em uma foto para ampliar.</p></div>
+    <div class="mosaic" id="mosaic"></div>
+    <button class="btn line more" type="button" id="allPhotos">Ver todas as fotos</button>
   </div>
 </section>
 
@@ -120,6 +158,14 @@
   </div>
 </section>
 
+<section class="band agenda" id="agenda" aria-labelledby="t-agenda">
+  <div class="wrap">
+    <div class="intro"><h2 id="t-agenda">Agenda 2027</h2><p>As grandes competições do ano já confirmadas e o que ainda está em definição no calendário paulista.</p></div>
+    <ol class="agenda-list" id="agendaList"></ol>
+    <a class="btn blue" href="calendario/">Abrir calendário completo</a>
+  </div>
+</section>
+
 <section class="band" id="institucional" aria-labelledby="t-inst">
   <div class="wrap inst">
     <div class="side">
@@ -127,7 +173,7 @@
       <p style="margin-top:18px">Os documentos que organizam a associação, abertos para atletas, famílias e parceiros.</p>
       <div class="ctas">
         <a class="btn blue" href="calendario/">Calendário anual</a>
-        <a class="btn line" href="atletas/">Atletas</a>
+        <a class="btn line dark" href="atletas/">Atletas</a>
       </div>
     </div>
     <ul class="docs" id="docs"></ul>
@@ -149,12 +195,13 @@
       <path d="M260 80v140" stroke="#fff" stroke-width="2" opacity=".6"/>
       <circle cx="260" cy="150" r="22" fill="none" stroke="#fff" stroke-width="2" opacity=".6"/>
       <path d="M330 10v70" stroke="#fff" stroke-width="5"/>
-      <circle cx="330" cy="45" r="13" fill="#ffd23f" stroke="#141821" stroke-width="3"/>
+      <circle class="runner" cx="330" cy="45" r="13" fill="#ffd23f" stroke="#141821" stroke-width="3"/>
     </svg>
     <div>
       <h2 id="t-onde">Local de treino</h2>
       <h3>Pista Pedro Sola</h3>
       <address>Rua Nicolino Roseli, 825<br>Marília, SP</address>
+      <p class="where-note">A pista também recebe competições da cidade, como a etapa de atletismo dos Jogos Escolares de Marília.</p>
       <a class="btn blue" href="https://www.google.com/maps/search/?api=1&query=Est%C3%A1dio%20Pedro%20Rojo%20Lozano%20Sola%2C%20Rua%20Nicolino%20Roseli%2C%20825%2C%20Mar%C3%ADlia%2C%20SP">Abrir no Google Maps</a>
     </div>
   </div>
@@ -173,15 +220,49 @@
   <div class="wrap fbottom"><span>© 2026 AAMAR. Todos os direitos reservados.</span><span>Fotos: Prefeitura de Marília, Marília Notícia e Federação Paulista de Atletismo</span></div>
 </footer>
 
+<dialog class="lb" id="lightbox" aria-label="Galeria de fotos">
+  <div class="lb-top"><span id="lbCount">1 de 1</span><button type="button" class="lb-x" id="lbClose" aria-label="Fechar galeria">Fechar</button></div>
+  <figure class="lb-fig"><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button type="button" class="lb-nav prev" id="lbPrev" aria-label="Foto anterior">‹</button>
+  <button type="button" class="lb-nav next" id="lbNext" aria-label="Próxima foto">›</button>
+  <div class="lb-thumbs" id="lbThumbs"></div>
+</dialog>
+
 <script>
 {
+const $=id=>document.getElementById(id);
+/* Fotos da galeria: arquivo, legenda */
+const gallery=[
+ ["equipe-jogos-juventude","Equipe de Marília nos Jogos Abertos da Juventude"],
+ ["mn-sub16-1","80 m com barreiras, Paulista Sub-16"],
+ ["n-circuito2","Pódio no I Circuito Paulista Open"],
+ ["n-master1","Atletas Master de Marília na Taça Brasil Master"],
+ ["mn-sub18-og","Salto com vara"],
+ ["n-master5","Delegação Master reunida na arquibancada"],
+ ["hero","Prova de velocidade no Circuito Paulista Open"],
+ ["mn-sub18-victor","Victor Olivetti, campeão dos 100 m no Paulista Sub-18"],
+ ["mn-circuito2-3","Pódio no II Circuito Paulista Open"],
+ ["mn-jomi1","Equipe de Marília nos Jogos da Melhor Idade, em Assis"],
+ ["mn-sub16-2","Medalhistas de Marília no Paulista Sub-16"],
+ ["mn-sub18-dardo","Atletas de Marília no Paulista Sub-18"],
+ ["n-barretos1","Jogos Abertos da Juventude, em Barretos"],
+ ["n-jogosabertos2","Jogos Abertos do Interior"],
+ ["n-master3","Taça Brasil Master, em São Paulo"],
+ ["n-jeesp2","JEESP Sub-14"],
+ ["n-circuito1","I Circuito Paulista Open"]];
+window.AAMAR_GALLERY=gallery.map(([f,c])=>({src:'img/'+f+'.webp',cap:c}));
+$('mosaic').innerHTML=[1,2,3,4,5].map(i=>`<figure><button type="button" data-gal="${i}" aria-label="Ampliar foto: ${gallery[i][1]}"><img loading="lazy" src="img/${gallery[i][0]}.webp" alt="${gallery[i][1]}"></button><figcaption>${gallery[i][1]}</figcaption></figure>`).join('');
+$('allPhotos').textContent=`Ver todas as ${gallery.length} fotos`;
+$('allPhotos').dataset.gal='0';
+
 const res=[
- ["Victor Olivetti","100 m rasos","Paulista Sub-23, Bragança Paulista","10,85 s","2º na Final B"],
- ["Valentine Primaz","Lançamento do dardo","JEESP Sub-14, São Bernardo do Campo","35,87 m","1º lugar"],
- ["Yoná Taiara","Martelo e disco","Jogos Abertos do Interior","Prata e bronze","2 pódios"],
- ["Equipe Master","Várias provas","VI Taça Brasil Master, São Paulo","7 medalhas",""],
- ["Equipe masculina","Classificação geral","JOMI, Assis","Campeã","3 ouros, 3 pratas, 1 bronze"]];
-document.getElementById('res').innerHTML=res.map(r=>`<tr><td class="who">${r[0]}</td><td class="ev">${r[1]}<br><span style="color:var(--muted-foreground);font-size:15px">${r[2]}</span></td><td class="mark">${r[3]}${r[4]?`<small>${r[4]}</small>`:''}</td></tr>`).join('');
+ ["Victor Olivetti","100 m rasos","Paulista Sub-23, Bragança Paulista","10,85 s","2º na Final B",""],
+ ["Valentine Primaz","Lançamento do dardo","JEESP Sub-14, São Bernardo do Campo","35,87 m","1º lugar","ouro"],
+ ["Yoná Taiara","Martelo e disco","Jogos Abertos do Interior","Prata e bronze","2 pódios","prata bronze"],
+ ["Equipe Master","Várias provas","VI Taça Brasil Master, São Paulo","7 medalhas","",""],
+ ["Equipe masculina","Classificação geral","JOMI, Assis","Campeã","3 ouros, 3 pratas, 1 bronze","ouro"]];
+const medal=m=>m?m.split(' ').map(x=>`<i class="medal ${x}" title="${x}" aria-label="Medalha de ${x}"></i>`).join(''):'';
+$('res').innerHTML=res.map(r=>`<tr><td class="who">${r[0]}</td><td class="ev">${r[1]}<br><span>${r[2]}</span></td><td class="mark"><span class="mk">${medal(r[5])}${r[3]}</span>${r[4]?`<small>${r[4]}</small>`:''}</td></tr>`).join('');
 
 const values=[
  ["Parceria","Atletas, famílias, treinadores e comunidade constroem juntos as oportunidades no esporte."],
@@ -190,7 +271,7 @@ const values=[
  ["Ética e transparência","Agimos com critérios claros e responsabilidade nas decisões e no uso dos recursos."],
  ["Cuidado com os atletas","Valorizamos a saúde, a segurança e o bem-estar, com atenção especial às crianças e aos adolescentes."],
  ["Dedicação e espírito esportivo","Reconhecemos o esforço de cada treino e celebramos as conquistas individuais e coletivas."]];
-document.getElementById('lanes').innerHTML=values.map((v,i)=>`<div class="lane"><span class="cond">${i+1}</span><h3>${v[0]}</h3><p>${v[1]}</p></div>`).join('');
+$('lanes').innerHTML=values.map((v,i)=>`<div class="lane"><span class="cond">${i+1}</span><h3>${v[0]}</h3><p>${v[1]}</p></div>`).join('');
 
 const news=[
  ["12 nov.","Taça Brasil Master","Sete medalhas para Marília na Taça Brasil Master","A delegação mariliense subiu ao pódio sete vezes na sexta edição da competição nacional, realizada em São Paulo.","Prefeitura de Marília","https://www.marilia.sp.gov.br/portal/noticias/0/3/17745/atletismo-de-marilia-conquista-sete-medalhas-na-vi-taca-brasil-master-em-sao-paulo/","n-master3"],
@@ -204,21 +285,41 @@ const news=[
  ["23–24 mai.","Paulista Sub-23","Victor Olivetti corre os 100 m em 10,85 s","O atleta de Marília foi 2º na Final B dos 100 m rasos no Campeonato Paulista Sub-23, em Bragança Paulista.","World Athletics","https://worldathletics.org/competition/calendar-results/results/7241210","mn-sub18-victor"],
  ["31 mar.","II Circuito Paulista Open","Ouro nos 800 m e prata nos 400 m com barreiras","A equipe de Marília conquistou dois pódios na segunda etapa do circuito, disputada no Centro Olímpico, em São Paulo.","Marília Notícia","https://marilianoticia.com.br/esportes/atletismo-de-marilia-conquista-ouro-e-prata-no-circuito-paulista-open/","mn-circuito2-3"],
  ["10 mar.","I Circuito Paulista Open","Duas medalhas de Marília no lançamento do dardo","A equipe municipal começou o circuito estadual com ouro na categoria Sub-20 e bronze na Sub-18.","Prefeitura de Marília","https://www.marilia.sp.gov.br/portal/noticias/0/3/16332/marilia-conquista-duas-medalhas-no-i-circuito-paulista-open-de-atletismo-2026","n-circuito1"]];
-const feed=document.getElementById('feed'),more=document.getElementById('moreBtn');
-let all=false;
-const render=()=>{feed.innerHTML=(all?news:news.slice(0,5)).map(n=>`<li><time>${n[0]}</time>${n[6]?`<img class="th" src="img/${n[6]}.webp" alt="Foto da notícia: ${n[2]}">`:'<span class="th none"><img loading="lazy" width="358" height="420" src="img/aamar-brasao.webp" alt=""></span>'}<div><span class="ev">${n[1]}</span><h3>${n[2]}</h3><p>${n[3]}</p></div><a href="${n[5]}">Ler em ${n[4]}</a></li>`).join('');more.textContent=all?'Mostrar menos':'Ver todas as notícias';};
+const gIndex=f=>gallery.findIndex(g=>g[0]===f);
+const feed=$('feed'),more=$('moreBtn');let all=false;
+const render=()=>{feed.innerHTML=(all?news:news.slice(0,5)).map(n=>`<li><time>${n[0]}</time>${n[6]?`<button type="button" class="th" data-gal="${gIndex(n[6])}" aria-label="Ampliar foto da notícia"><img loading="lazy" src="img/${n[6]}.webp" alt="Foto da notícia: ${n[2]}"></button>`:'<span class="th none"><img loading="lazy" width="358" height="420" src="img/aamar-brasao.webp" alt=""></span>'}<div><span class="ev">${n[1]}</span><h3>${n[2]}</h3><p>${n[3]}</p></div><a href="${n[5]}">Ler em ${n[4]}</a></li>`).join('');more.textContent=all?'Mostrar menos':'Ver todas as notícias';};
 more.addEventListener('click',()=>{all=!all;render();});
 render();
 
-// Para publicar um documento, coloque o PDF na pasta docs/ e preencha "arquivo", ex.: "docs/estatuto.pdf"
+/* Agenda 2027: confirmadas com data e em definição */
+const agenda=[
+ ["24 jul. a 7 ago.","Jogos Pan-Americanos Lima 2027","Atletismo na pista de 2 a 7 de agosto, com marcha e maratona em 24 e 25 de julho, em Lima, no Peru.","Confirmado"],
+ ["10 a 19 set.","Mundial de Atletismo Pequim 2027","Campeonato mundial no Estádio Nacional de Pequim, na China.","Confirmado"],
+ ["A definir","Sul-Americano Adulto em São Paulo","O Brasil confirmou a sede do campeonato de 2027, com previsão de disputa no Ibirapuera.","Data a confirmar"],
+ ["A definir","Calendário paulista 2027","A Federação Paulista de Atletismo está fechando com os clubes as datas dos estaduais por categoria.","Em definição"]];
+$('agendaList').innerHTML=agenda.map(a=>`<li class="${a[3]==='Confirmado'?'ok':'tbd'}"><time>${a[0]}</time><div><h3>${a[1]}</h3><p>${a[2]}</p></div><span class="status">${a[3]}</span></li>`).join('');
+
+/* Para publicar um documento, coloque o PDF na pasta docs/ e preencha "arquivo", ex.: "docs/estatuto.pdf" */
 const docs=[
  {nome:"Estatuto Social",desc:"Estrutura, finalidades e regras de funcionamento da associação.",arquivo:""},
  {nome:"Regimento Interno",desc:"Normas para a organização e as atividades da AAMAR.",arquivo:""},
  {nome:"Código de Conduta e Ética",desc:"Princípios de convivência e conduta nas atividades da associação.",arquivo:""},
  {nome:"Prestação de Contas",desc:"Relatórios sobre a aplicação dos recursos da associação.",arquivo:""}];
-document.getElementById('docs').innerHTML=docs.map(d=>d.arquivo?`<li><a href="${d.arquivo}"><h3>${d.nome}</h3><p>${d.desc}</p><span>Abrir documento</span></a></li>`:`<li><a aria-disabled="true" style="cursor:default"><h3>${d.nome}</h3><p>${d.desc}</p><span class="soon">Em breve</span></a></li>`).join('');
+$('docs').innerHTML=docs.map(d=>d.arquivo?`<li><a href="${d.arquivo}"><h3>${d.nome}</h3><p>${d.desc}</p><span>Abrir documento</span></a></li>`:`<li><div class="doc-row"><h3>${d.nome}</h3><p>${d.desc}</p><span class="soon">Em breve</span></div></li>`).join('');
 
-const mb=document.getElementById('menuBtn'),nav=document.getElementById('nav');
+/* Comparador do salto com vara */
+const Y0=480,PX=450/6.5,svg=$('vaultSvg'),bar=$('bar'),range=$('vaultRange');
+svg.querySelector('.ticks').innerHTML=[1,2,3,4,5,6].map(m=>`<line x1="150" x2="360" y1="${Y0-m*PX}" y2="${Y0-m*PX}" stroke="currentColor" opacity=".14"/><text x="196" y="${Y0-m*PX-6}" class="tick">${m} m</text>`).join('');
+const notes={"6.03":"Thiago Braz, ouro olímpico Rio 2016","5.82":"Augusto Dutra, recorde sul-americano"};
+const fmt=v=>v.toFixed(2).replace('.',',')+' m';
+const setH=(v,src)=>{v=Math.max(1,Math.min(6.2,+v));bar.style.transform=`translateY(${Y0-v*PX}px)`;$('vaultVal').textContent=fmt(v);
+ const k=v.toFixed(2);$('vaultNote').textContent=notes[k]||'Altura escolhida';$('vaultX').textContent=(v/1.8).toFixed(1).replace('.',',')+' vezes a altura do atleta';
+ if(src!=='range')range.value=v;document.querySelectorAll('.vault-pick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.h===k));};
+document.querySelector('.vault-pick').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setH(b.dataset.h)});
+range.addEventListener('input',()=>setH(range.value,'range'));
+setH(6.03);
+
+const mb=$('menuBtn'),nav=$('nav');
 mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o);});
 nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');mb.setAttribute('aria-expanded',false);}});
 }

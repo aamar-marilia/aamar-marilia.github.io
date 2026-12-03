@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Calendário | AAMAR</title>
 <meta name="description" content="Calendário de competições e atividades do atletismo de Marília em 2026.">
-<meta name="theme-color" content="#0d2a6e">
+<meta name="theme-color" content="#0a2463">
 <link rel="canonical" href="https://aamar-marilia.github.io/calendario/">
 <link rel="icon" href="../favicon.ico" sizes="48x48">
 <link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32">
@@ -36,8 +36,9 @@
     <nav id="nav" aria-label="Principal"><ul>
       <li><a href="../#resultados">Resultados</a></li>
       <li><a href="../#quem-somos">Quem somos</a></li>
+      <li><a href="../#marilia">Marília no atletismo</a></li>
+      <li><a href="../#fotos">Fotos</a></li>
       <li><a href="../#noticias">Notícias</a></li>
-      <li><a href="../#institucional">Institucional</a></li>
       <li><a href="./" aria-current="page">Calendário</a></li>
       <li><a href="../atletas/">Atletas</a></li>
       <li><a href="../#local-de-treino">Local de treino</a></li>
@@ -50,7 +51,7 @@
 <section class="page-head">
   <div class="wrap">
     <h1>Calendário</h1>
-    <p>Competições e atividades do atletismo de Marília. Escolha o mês para ver o que está marcado.</p>
+    <p>Competições do atletismo de Marília em 2026 e as grandes datas de 2027. Escolha o mês para ver o que está marcado.</p>
   </div>
 </section>
 
@@ -68,12 +69,21 @@
         <thead><tr><th>Seg</th><th>Ter</th><th>Qua</th><th>Qui</th><th>Sex</th><th>Sáb</th><th>Dom</th></tr></thead>
         <tbody id="days"></tbody>
       </table>
-      <div class="legend"><span>Competição</span><span class="res">Resultado divulgado</span></div>
+      <div class="legend"><span>Competição</span><span class="intl">Internacional</span><span class="res">Resultado divulgado</span></div>
     </div>
     <div>
       <h2 style="font-size:clamp(30px,3.4vw,40px);margin-bottom:16px">Neste mês</h2>
+      <div class="jump"><button type="button" class="btn line dark" data-jump="2027-07">Ir para o Pan 2027</button><button type="button" class="btn line dark" data-jump="2027-09">Ir para o Mundial 2027</button></div>
       <ul class="ev-list" id="events"></ul>
     </div>
+  </div>
+</section>
+
+
+<section class="band" id="previstas" aria-labelledby="t-prev">
+  <div class="wrap">
+    <div class="intro"><h2 id="t-prev">Previstas para 2027</h2><p>Competições que costumam ter atletas de Marília e ainda não têm data oficial. Entram no calendário assim que forem confirmadas.</p></div>
+    <ul class="prev-list" id="prevList"></ul>
   </div>
 </section>
 
@@ -112,7 +122,12 @@ const events=[
  {inicio:"2026-09-23",tipo:"resultado",titulo:"Troféu Bandeirantes",local:"",nota:"Quatro medalhas",link:"https://esporte.marilia.sp.gov.br/noticias/atletas-da-selj-marilia-conquistam-quatro-medalhas-no-trofeu-bandeirantes-de-atletismo/805"},
  {inicio:"2026-10-01",tipo:"resultado",titulo:"Campeonato Paulista Sub-16",local:"Pindamonhangaba",nota:"Quatro medalhas",link:"https://marilianoticia.com.br/mariliaeregiao/marilia-conquista-quatro-medalhas-no-campeonato-paulista-de-atletismo/"},
  {inicio:"2026-10-13",tipo:"resultado",titulo:"Jogos Abertos do Interior",local:"",nota:"Yoná Taiara: prata no martelo e bronze no disco",link:"https://www.marilia.sp.gov.br/portal/noticias/0/3/17575/marilia-conquista-primeiras-medalhas-nos-jogos-abertos-do-interior-e-segue-em-busca-de-novos-resultados"},
- {inicio:"2026-11-12",tipo:"resultado",titulo:"VI Taça Brasil Master",local:"São Paulo",nota:"Sete medalhas",link:"https://www.marilia.sp.gov.br/portal/noticias/0/3/17745/atletismo-de-marilia-conquista-sete-medalhas-na-vi-taca-brasil-master-em-sao-paulo/"}
+ {inicio:"2026-11-12",tipo:"resultado",titulo:"VI Taça Brasil Master",local:"São Paulo",nota:"Sete medalhas",link:"https://www.marilia.sp.gov.br/portal/noticias/0/3/17745/atletismo-de-marilia-conquista-sete-medalhas-na-vi-taca-brasil-master-em-sao-paulo/"},
+ {inicio:"2026-10-24",tipo:"competicao",titulo:"Jogos Escolares de Marília: etapa de atletismo",local:"Pista Pedro Sola, Marília",nota:"Disputas a partir das 7h, com alunos de escolas públicas e particulares",link:"https://unimed.coop.br/site/web/marilia/noticias/-/asset_publisher/8wlweIBVZoWK/content/jogos-escolares-unimed-selj-mar%C3%ADlia-2026-chegam-%C3%A0-etapa-de-atletismo-neste-s%C3%A1bado"},
+ {inicio:"2027-07-24",tipo:"internacional",titulo:"Pan-Americano Lima 2027: meia maratona de marcha",local:"Lima, Peru",nota:"Abre o programa do atletismo nos Jogos Pan-Americanos",link:"https://lacapitalmdp.com/lima-2027-hizo-oficial-su-calendario-para-los-juegos/"},
+ {inicio:"2027-07-25",tipo:"internacional",titulo:"Pan-Americano Lima 2027: maratona",local:"Lima, Peru",nota:"Circuito urbano de maratona",link:"https://lacapitalmdp.com/lima-2027-hizo-oficial-su-calendario-para-los-juegos/"},
+ {inicio:"2027-08-02",fim:"2027-08-07",tipo:"internacional",titulo:"Pan-Americano Lima 2027: atletismo na pista",local:"Estádio de Atletismo da Videna, Lima, Peru",nota:"Provas de pista e campo dos Jogos Pan-Americanos",link:"https://en.wikipedia.org/wiki/Athletics_at_the_2027_Pan_American_Games"},
+ {inicio:"2027-09-10",fim:"2027-09-19",tipo:"internacional",titulo:"Mundial de Atletismo Pequim 2027",local:"Estádio Nacional, Pequim, China",nota:"Campeonato Mundial da World Athletics",link:"https://worldathletics.org/competitions/world-athletics-championships/beijing27/news/press-releases/logo-mascot-slogan-beijing-27"}
 ];
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
@@ -127,8 +142,9 @@ year.value=startY;month.value=startY===now.getFullYear()?now.getMonth():0;
 const iso=(y,m,d)=>`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
 const covers=(e,day)=>day>=e.inicio&&day<=(e.fim||e.inicio);
 const fmt=e=>{const a=e.inicio.slice(8)+'/'+e.inicio.slice(5,7);return e.fim&&e.fim!==e.inicio?`${e.inicio.slice(8)}–${e.fim.slice(8)}/${e.fim.slice(5,7)}`:a};
-const tag=e=>e.tipo==='competicao'?'<span class="tag">Competição</span>':'<span class="tag res">Resultado divulgado</span>';
-const item=e=>`<li><time>${esc(fmt(e))}</time><div>${tag(e)}<h3>${esc(e.titulo)}</h3><p>${esc([e.local,e.nota].filter(Boolean).join('. '))}</p>${e.link?`<a href="${esc(e.link)}">Ver notícia</a>`:''}</div></li>`;
+const TAG={competicao:['','Competição'],resultado:['res','Resultado divulgado'],internacional:['intl','Internacional']};
+const tag=e=>{const t=TAG[e.tipo]||TAG.competicao;return `<span class="tag ${t[0]}">${t[1]}</span>`};
+const item=e=>`<li><time>${esc(fmt(e))}</time><div>${tag(e)}<h3>${esc(e.titulo)}</h3><p>${esc([e.local,e.nota].filter(Boolean).join('. '))}</p>${e.link?`<a href="${esc(e.link)}">Ver fonte</a>`:''}</div></li>`;
 function render(){
   const y=+year.value,m=+month.value,first=new Date(y,m,1),last=new Date(y,m+1,0).getDate(),off=(first.getDay()+6)%7;
   const pt=new Intl.DateTimeFormat('pt-BR',{month:'long',year:'numeric'}).format(first);$('period').textContent=pt.charAt(0).toUpperCase()+pt.slice(1);
@@ -138,7 +154,7 @@ function render(){
   let html='';
   for(let s=0;s<off+last;s+=7){html+='<tr>';for(let i=0;i<7;i++){const d=s+i-off+1;if(d<1||d>last){html+='<td class="out"></td>';continue}
     const key=iso(y,m,d),evs=vis.filter(e=>covers(e,key));
-    html+=`<td class="${key===today?'today':''}">${d}${evs.map(e=>`<span class="dot ${e.tipo==='competicao'?'':'res'}" title="${esc(e.titulo)}">${esc(e.titulo)}</span>`).join('')}</td>`}html+='</tr>'}
+    html+=`<td class="${key===today?'today':''}">${d}${evs.map(e=>`<span class="dot ${(TAG[e.tipo]||TAG.competicao)[0]}" title="${esc(e.titulo)}">${esc(e.titulo)}</span>`).join('')}</td>`}html+='</tr>'}
   days.innerHTML=html;
   list.innerHTML=vis.length?vis.map(item).join(''):'<li style="display:block"><div class="empty"><h3>Nenhum evento neste mês</h3>Quando houver competições confirmadas, elas aparecem aqui.</div></li>';
   const all=events.filter(e=>e.inicio.startsWith(y+'-')).sort((a,b)=>a.inicio.localeCompare(b.inicio));
@@ -146,7 +162,18 @@ function render(){
   yearList.innerHTML=all.length?all.map(item).join(''):'<li style="display:block"><div class="empty"><h3>Calendário de '+y+' em preparação</h3>As competições do ano serão adicionadas assim que forem confirmadas.</div></li>';
   $('prev').disabled=y===minY&&m===0;$('next').disabled=y===maxY&&m===11;
 }
+
+/* Previstas: sem data oficial ainda. ref = como foi em 2026 */
+const previstas=[
+ ["Calendário da Federação Paulista","Campeonatos paulistas Sub-14 ao Adulto, Circuito Paulista Open e Troféu Bandeirantes.","Em 2026: Sub-23 em 23 e 24/05 (Bragança Paulista), Sub-20 de 5 a 7/06 e Sub-18 de 31/07 a 2/08 (São Paulo), Sub-16 em 12 e 13/09 (Pindamonhangaba).","Em definição pela FPA com os clubes","https://www.terra.com.br/vida-e-estilo/partiu-correr/fpa-inicia-planejamento-do-calendario-de-competicoes-de-2027,7494f42f90bb75f59866e7bf6d347fe3odqxr29d.html"],
+ ["Sul-Americano Adulto","Campeonato continental com sede confirmada no Brasil, com previsão de disputa no Ibirapuera, em São Paulo.","","Sede confirmada, data a definir","https://cbat.org.br/noticia/106669/calendario-do-atletismo-sul-americano-tera-quatro-competicoes-no-brasil-de-2026-a-2028"],
+ ["Troféu Brasil Interclubes","Principal competição de clubes do atletismo brasileiro.","Em 2026: 23 a 26/07, no Estádio Ícaro de Castro Mello (Ibirapuera).","Data a definir","https://cbat.org.br/noticia/107340/trofeu-brasil-tem-inscricoes-abertas-ate-quinta-feira-dia-9-de-julho"],
+ ["Jogos Regionais e Jogos Abertos do Interior","Competições da Secretaria de Esportes do Estado. Os Regionais classificam para os Jogos Abertos.","Em 2026: Jogos Abertos de 8 a 18/10, em Votuporanga.","Sede e data a definir","https://www.sjc.sp.gov.br/noticias/2026/setembro/29/sao-jose-define-logistica-para-os-jogos-abertos/"],
+ ["Jogos Escolares de Marília","Etapa de atletismo na Pista Pedro Sola, aberta a escolas públicas e particulares.","Em 2026: 24/10.","Data a definir",""]];
+document.getElementById('prevList').innerHTML=previstas.map(p=>`<li><div><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p>${p[2]?`<p class="ref">${esc(p[2])}</p>`:''}</div><div class="prev-side"><span class="status">${esc(p[3])}</span>${p[4]?`<a href="${esc(p[4])}">Fonte</a>`:''}</div></li>`).join('');
+
 const move=d=>{const t=new Date(+year.value,+month.value+d,1);year.value=t.getFullYear();month.value=t.getMonth();render()};
+document.querySelector('.jump').addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(!b)return;const [y,m]=b.dataset.jump.split('-');year.value=+y;month.value=+m-1;render();document.getElementById('period').scrollIntoView({behavior:'smooth',block:'start'})});
 year.addEventListener('change',render);month.addEventListener('change',render);
 $('prev').addEventListener('click',()=>move(-1));$('next').addEventListener('click',()=>move(1));
 render();
